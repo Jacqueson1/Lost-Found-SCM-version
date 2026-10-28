@@ -15,10 +15,15 @@ use RuntimeException;
 
 class ItemController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         Gate::authorize('viewAny', Item::class);
-        $items = Item::query()->latest()->paginate(12);
+        $search = $request->string('search')->trim()->value();
+        $items = Item::query()
+            ->when($search, fn ($q) => $q->where('name', 'like', '%' . $search . '%'))
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
         $pendingClaimItemIds = Auth::user()?->hasRole('user')
             ? ItemClaim::query()
                 ->whereIn('item_id', $items->getCollection()->modelKeys())
@@ -27,7 +32,7 @@ class ItemController extends Controller
                 ->all()
             : [];
 
-        return view('items.index', compact('items', 'pendingClaimItemIds'));
+        return view('items.index', compact('items', 'pendingClaimItemIds', 'search'));
     }
 
     public function create(Request $request): View
