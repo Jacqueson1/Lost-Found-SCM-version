@@ -16,7 +16,8 @@
                     <a class="nav-link" href="{{ route('profile.edit') }}">Profile</a>
                     <a class="nav-link" href="{{ route('claims.index') }}">My claims</a>
                     @if (auth()->user()->hasRole('admin'))
-                        <a class="nav-link" href="{{ route('admin.claims.index') }}">Review claims</a>
+                        <a class="nav-link {{ request()->routeIs('admin.claims.*') ? 'active' : '' }}" href="{{ route('admin.claims.index') }}">Review claims</a>
+                        <a class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}" href="{{ route('admin.reports.index') }}">Reports</a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
