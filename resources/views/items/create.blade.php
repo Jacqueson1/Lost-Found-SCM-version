@@ -6,7 +6,7 @@
     <div class="container" style="max-width: 760px">
         <div class="page-heading">
             <div>
-                <h1>Add an item</h1>
+                <h1> + Add an item</h1>
                 <p class="muted" style="margin: 7px 0 0">Found a missing item? Report it by enter the details below.</p>
             </div>
             <a class="button secondary" href="{{ route('items.index') }}">Back to items</a>
