@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ItemClaimReviewController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ItemClaimController;
@@ -32,4 +33,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/claims', [ItemClaimReviewController::class, 'index'])->name('admin.claims.index');
     Route::post('/admin/claims/{itemClaim}/approve', [ItemClaimReviewController::class, 'approve'])->name('admin.claims.approve');
     Route::post('/admin/claims/{itemClaim}/decline', [ItemClaimReviewController::class, 'decline'])->name('admin.claims.decline');
+    Route::get('/admin/reports', [ReportController::class, 'index'])->name('admin.reports.index');
+    Route::get('/admin/reports/export', [ReportController::class, 'export'])->name('admin.reports.export');
 });
